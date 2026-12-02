@@ -3,7 +3,6 @@
 An ESP32-based Wokwi simulation combining automatic streetlighting with single-slot parking availability monitoring. A photoresistor controls a white streetlight LED; an HC-SR04 ultrasonic sensor drives red/green parking indicators. An I²C LCD and Serial Monitor show local status, with optional periodic telemetry to ThingSpeak.
 
 - **Simulation:** [Open the Wokwi project](https://wokwi.com/projects/479248906971871233)
-- **Report:** [Mini Smart City Node (PDF)](docs/Mini_Smart_City_Node_Report%20%281%29.pdf)
 - **Author:** Ayati Rauthan, Manipal Institute of Technology, Manipal
 - **Course:** ICT3129 — Fundamentals of Internet of Things, Assignment 2
 
@@ -14,9 +13,8 @@ An ESP32-based Wokwi simulation combining automatic streetlighting with single-s
 | `sketch.ino` | Arduino C++ firmware retrieved from Wokwi; write key replaced with a placeholder |
 | `diagram.json` | Wokwi components and wiring, retrieved unchanged |
 | `libraries.txt` | Wokwi library dependencies, retrieved unchanged |
-| `docs/Mini_Smart_City_Node_Report (1).pdf` | Original uploaded report, unchanged |
 
-The description below is based on the report and cross-checked against the retrieved source. The report still contains placeholders for circuit/scenario/cloud screenshots and its project URL. The working project link is provided above; those placeholders are not evidence of completed tests.
+The description below is based on the project report, used only as reference, and cross-checked against the retrieved source. The report is not included in this repository. Documented scenarios below are expected outcomes, not evidence of newly executed tests.
 
 ## Architecture and behavior
 
@@ -84,7 +82,7 @@ Create a ThingSpeak channel with six fields. In a private working copy only, rep
 
 The firmware posts to `http://api.thingspeak.com/update`. It treats HTTP 200 with a positive entry ID as success. `WiFi=UP` alone confirms connectivity, not successful storage.
 
-**Credential handling:** The retrieved public Wokwi source contained a write key. It was removed from this repository copy before committing. The owner should rotate that exposed key and remove it from public Wokwi copies. The supplied PDF contains no matching key in its extracted text. HTTP transport remains unencrypted, including the write key; use validated HTTPS before handling real deployment credentials.
+**Credential handling:** The retrieved public Wokwi source contained a write key. It was removed from this repository copy before committing. The owner should rotate that exposed key and remove it from public Wokwi copies. HTTP transport remains unencrypted, including the write key; use validated HTTPS before handling real deployment credentials.
 
 ## Scope and limitations
 
