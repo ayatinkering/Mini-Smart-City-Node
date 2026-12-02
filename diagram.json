@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "author": "Mini Smart City Node",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -80,
+      "left": -240,
+      "attrs": { "lux": "1000" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": 100,
+      "left": -260,
+      "attrs": { "distance": "100" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -100,
+      "left": 280,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "street",
+      "top": 120,
+      "left": 300,
+      "attrs": {
+        "color": "white",
+        "label": "STREETLIGHT"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "free",
+      "top": 200,
+      "left": 300,
+      "attrs": {
+        "color": "green",
+        "label": "PARKING FREE"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "occupied",
+      "top": 280,
+      "left": 300,
+      "attrs": {
+        "color": "red",
+        "label": "PARKING OCCUPIED"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 150,
+      "left": 220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 230,
+      "left": 220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 310,
+      "left": 220,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+
+    ["esp:3V3", "ldr:VCC", "red", []],
+    ["esp:GND.1", "ldr:GND", "black", []],
+    ["esp:D34", "ldr:AO", "orange", []],
+
+    ["esp:VIN", "sonar:VCC", "red", []],
+    ["esp:GND.1", "sonar:GND", "black", []],
+    ["esp:D5", "sonar:TRIG", "green", []],
+    ["esp:D18", "sonar:ECHO", "blue", []],
+
+    ["esp:VIN", "lcd:VCC", "red", []],
+    ["esp:GND.1", "lcd:GND", "black", []],
+    ["esp:D21", "lcd:SDA", "green", []],
+    ["esp:D22", "lcd:SCL", "blue", []],
+
+    ["esp:D25", "r1:1", "orange", []],
+    ["r1:2", "street:A", "orange", []],
+    ["street:C", "esp:GND.1", "black", []],
+
+    ["esp:D26", "r2:1", "green", []],
+    ["r2:2", "free:A", "green", []],
+    ["free:C", "esp:GND.1", "black", []],
+
+    ["esp:D27", "r3:1", "red", []],
+    ["r3:2", "occupied:A", "red", []],
+    ["occupied:C", "esp:GND.1", "black", []]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf",
+    "convertEol": true
+  }
+}
