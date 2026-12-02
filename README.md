@@ -7,9 +7,11 @@
 
 **An ESP32-based IoT node for automatic streetlighting and single-slot parking availability monitoring.**
 
-Built by **Ayati Rauthan** for **ICT3129 — Fundamentals of Internet of Things**, Manipal Institute of Technology.
+Built for **ICT3129 Fundamentals of Internet of Things**, Manipal Institute of Technology.
 
 **[Try the simulation on Wokwi →](https://wokwi.com/projects/479248906971871233)**
+<img width="1600" height="930" alt="image" src="https://github.com/user-attachments/assets/62b6571a-d10b-4e08-bbfe-89ce4beb18e8" />
+
 
 ## The Problem
 
